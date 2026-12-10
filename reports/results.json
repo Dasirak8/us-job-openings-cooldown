@@ -1,0 +1,243 @@
+{
+  "source_snapshot_sha256": "fb94506c3a0a13014eca5121e8aa64cf960dc30635df9d5de52b08f9dec67e10",
+  "panel_rows": 65,
+  "annual_national": [
+    {
+      "year": 2021,
+      "openings_k": 9984,
+      "rate_tenths": 64
+    },
+    {
+      "year": 2022,
+      "openings_k": 11178,
+      "rate_tenths": 68
+    },
+    {
+      "year": 2023,
+      "openings_k": 9268,
+      "rate_tenths": 56
+    },
+    {
+      "year": 2024,
+      "openings_k": 7660,
+      "rate_tenths": 46
+    },
+    {
+      "year": 2025,
+      "openings_k": 7089,
+      "rate_tenths": 43
+    }
+  ],
+  "periods": [
+    {
+      "start_year": 2022,
+      "end_year": 2025,
+      "national": {
+        "group_name": "Total",
+        "start_k": 11178,
+        "end_k": 7089,
+        "change_k": -4089,
+        "rate_change_tenths": -25,
+        "share_of_national_change_pct": null
+      },
+      "sectors": [
+        {
+          "group_name": "Professional and business services",
+          "start_k": 2145,
+          "end_k": 1246,
+          "change_k": -899,
+          "rate_change_tenths": -34,
+          "share_of_national_change_pct": 21.98581560283688
+        },
+        {
+          "group_name": "Trade, transportation, and utilities",
+          "start_k": 1791,
+          "end_k": 1057,
+          "change_k": -734,
+          "rate_change_tenths": -24,
+          "share_of_national_change_pct": 17.950599168500855
+        },
+        {
+          "group_name": "Private education and health services",
+          "start_k": 2171,
+          "end_k": 1551,
+          "change_k": -620,
+          "rate_change_tenths": -28,
+          "share_of_national_change_pct": 15.16263145023233
+        },
+        {
+          "group_name": "Leisure and hospitality",
+          "start_k": 1594,
+          "end_k": 995,
+          "change_k": -599,
+          "rate_change_tenths": -36,
+          "share_of_national_change_pct": 14.649058449498655
+        },
+        {
+          "group_name": "Manufacturing",
+          "start_k": 845,
+          "end_k": 407,
+          "change_k": -438,
+          "rate_change_tenths": -31,
+          "share_of_national_change_pct": 10.711665443873807
+        },
+        {
+          "group_name": "Government",
+          "start_k": 1046,
+          "end_k": 790,
+          "change_k": -256,
+          "rate_change_tenths": -12,
+          "share_of_national_change_pct": 6.260699437515285
+        },
+        {
+          "group_name": "Financial activities",
+          "start_k": 558,
+          "end_k": 389,
+          "change_k": -169,
+          "rate_change_tenths": -17,
+          "share_of_national_change_pct": 4.1330398630472
+        },
+        {
+          "group_name": "Construction",
+          "start_k": 400,
+          "end_k": 240,
+          "change_k": -160,
+          "rate_change_tenths": -21,
+          "share_of_national_change_pct": 3.912937148447053
+        },
+        {
+          "group_name": "Information",
+          "start_k": 224,
+          "end_k": 121,
+          "change_k": -103,
+          "rate_change_tenths": -27,
+          "share_of_national_change_pct": 2.5189532893127904
+        },
+        {
+          "group_name": "Other services",
+          "start_k": 367,
+          "end_k": 274,
+          "change_k": -93,
+          "rate_change_tenths": -17,
+          "share_of_national_change_pct": 2.27439471753485
+        },
+        {
+          "group_name": "Mining and logging",
+          "start_k": 37,
+          "end_k": 19,
+          "change_k": -18,
+          "rate_change_tenths": -27,
+          "share_of_national_change_pct": 0.4402054292002935
+        }
+      ],
+      "residual_start_k": 0,
+      "residual_end_k": 0,
+      "residual_change_k": 0
+    },
+    {
+      "start_year": 2024,
+      "end_year": 2025,
+      "national": {
+        "group_name": "Total",
+        "start_k": 7660,
+        "end_k": 7089,
+        "change_k": -571,
+        "rate_change_tenths": -3,
+        "share_of_national_change_pct": null
+      },
+      "sectors": [
+        {
+          "group_name": "Private education and health services",
+          "start_k": 1741,
+          "end_k": 1551,
+          "change_k": -190,
+          "rate_change_tenths": -8,
+          "share_of_national_change_pct": 33.274956217162874
+        },
+        {
+          "group_name": "Government",
+          "start_k": 925,
+          "end_k": 790,
+          "change_k": -135,
+          "rate_change_tenths": -5,
+          "share_of_national_change_pct": 23.642732049036777
+        },
+        {
+          "group_name": "Manufacturing",
+          "start_k": 483,
+          "end_k": 407,
+          "change_k": -76,
+          "rate_change_tenths": -5,
+          "share_of_national_change_pct": 13.309982486865149
+        },
+        {
+          "group_name": "Professional and business services",
+          "start_k": 1313,
+          "end_k": 1246,
+          "change_k": -67,
+          "rate_change_tenths": -2,
+          "share_of_national_change_pct": 11.733800350262698
+        },
+        {
+          "group_name": "Construction",
+          "start_k": 301,
+          "end_k": 240,
+          "change_k": -61,
+          "rate_change_tenths": -7,
+          "share_of_national_change_pct": 10.683012259194395
+        },
+        {
+          "group_name": "Financial activities",
+          "start_k": 437,
+          "end_k": 389,
+          "change_k": -48,
+          "rate_change_tenths": -5,
+          "share_of_national_change_pct": 8.40630472854641
+        },
+        {
+          "group_name": "Leisure and hospitality",
+          "start_k": 1021,
+          "end_k": 995,
+          "change_k": -26,
+          "rate_change_tenths": -1,
+          "share_of_national_change_pct": 4.553415061295972
+        },
+        {
+          "group_name": "Other services",
+          "start_k": 294,
+          "end_k": 274,
+          "change_k": -20,
+          "rate_change_tenths": -3,
+          "share_of_national_change_pct": 3.502626970227671
+        },
+        {
+          "group_name": "Mining and logging",
+          "start_k": 24,
+          "end_k": 19,
+          "change_k": -5,
+          "rate_change_tenths": -6,
+          "share_of_national_change_pct": 0.8756567425569177
+        },
+        {
+          "group_name": "Information",
+          "start_k": 123,
+          "end_k": 121,
+          "change_k": -2,
+          "rate_change_tenths": 1,
+          "share_of_national_change_pct": 0.3502626970227671
+        },
+        {
+          "group_name": "Trade, transportation, and utilities",
+          "start_k": 1000,
+          "end_k": 1057,
+          "change_k": 57,
+          "rate_change_tenths": 1,
+          "share_of_national_change_pct": -9.982486865148863
+        }
+      ],
+      "residual_start_k": -2,
+      "residual_end_k": 0,
+      "residual_change_k": 2
+    }
+  ]
+}

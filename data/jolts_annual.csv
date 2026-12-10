@@ -1,0 +1,66 @@
+group_name,year,openings_k,openings_rate_pct
+Total,2021,9984,6.4
+Total,2022,11178,6.8
+Total,2023,9268,5.6
+Total,2024,7660,4.6
+Total,2025,7089,4.3
+Total private,2021,9071,6.8
+Total private,2022,10132,7.2
+Total private,2023,8233,5.8
+Total private,2024,6735,4.8
+Total private,2025,6299,4.5
+Mining and logging,2021,27,4.6
+Mining and logging,2022,37,5.7
+Mining and logging,2023,30,4.6
+Mining and logging,2024,24,3.6
+Mining and logging,2025,19,3.0
+Construction,2021,344,4.4
+Construction,2022,400,4.9
+Construction,2023,387,4.6
+Construction,2024,301,3.5
+Construction,2025,240,2.8
+Manufacturing,2021,821,6.2
+Manufacturing,2022,845,6.2
+Manufacturing,2023,603,4.5
+Manufacturing,2024,483,3.6
+Manufacturing,2025,407,3.1
+"Trade, transportation, and utilities",2021,1800,6.1
+"Trade, transportation, and utilities",2022,1791,5.9
+"Trade, transportation, and utilities",2023,1448,4.8
+"Trade, transportation, and utilities",2024,1000,3.4
+"Trade, transportation, and utilities",2025,1057,3.5
+Information,2021,178,5.8
+Information,2022,224,6.8
+Information,2023,137,4.3
+Information,2024,123,4.0
+Information,2025,121,4.1
+Financial activities,2021,432,4.7
+Financial activities,2022,558,5.8
+Financial activities,2023,467,4.8
+Financial activities,2024,437,4.6
+Financial activities,2025,389,4.1
+Professional and business services,2021,1861,8.0
+Professional and business services,2022,2145,8.7
+Professional and business services,2023,1602,6.6
+Professional and business services,2024,1313,5.5
+Professional and business services,2025,1246,5.3
+Private education and health services,2021,1789,7.0
+Private education and health services,2022,2171,8.2
+Private education and health services,2023,1930,7.1
+Private education and health services,2024,1741,6.2
+Private education and health services,2025,1551,5.4
+Leisure and hospitality,2021,1425,9.1
+Leisure and hospitality,2022,1594,9.2
+Leisure and hospitality,2023,1277,7.2
+Leisure and hospitality,2024,1021,5.7
+Leisure and hospitality,2025,995,5.6
+Other services,2021,393,6.7
+Other services,2022,367,6.1
+Other services,2023,353,5.7
+Other services,2024,294,4.7
+Other services,2025,274,4.4
+Government,2021,912,4.0
+Government,2022,1046,4.5
+Government,2023,1034,4.3
+Government,2024,925,3.8
+Government,2025,790,3.3
