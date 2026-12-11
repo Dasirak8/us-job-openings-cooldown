@@ -4,10 +4,12 @@ import csv
 import hashlib
 import io
 import json
+import re
 import sqlite3
 from contextlib import closing
 from decimal import Decimal, InvalidOperation
 from html import escape
+from itertools import combinations
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -109,6 +111,27 @@ def chart(periods):
     return '\n'.join(svg) + '\n'
 
 
+def render_dashboard(rows, snapshot_sha256):
+    """Embed the checked data and local assets into one offline report."""
+    series = {name: [] for name in GROUPS if name != 'Total private'}
+    # load_snapshot orders each group by increasing year.
+    for name, _, level, rate_tenths in rows:
+        if name in series:
+            series[name].append([level, rate_tenths])
+    data = {
+        'years': YEARS, 'series': series, 'source_snapshot_sha256': snapshot_sha256,
+        'comparisons': [bridge(rows, start, end) for start, end in combinations(YEARS, 2)],
+    }
+    assets = ROOT / 'dashboard'
+    slots = {
+        'css': (assets / 'style.css').read_text(encoding='utf-8'),
+        'js': (assets / 'explorer.js').read_text(encoding='utf-8'),
+        'data': json.dumps(data, separators=(',', ':')).replace('<', chr(92) + 'u003c'),
+    }
+    template = (assets / 'template.html').read_text(encoding='utf-8')
+    return re.sub(r'/[*] INCLUDE:(css|js|data) [*]/', lambda m: slots[m[1]], template)
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--snapshot', type=Path, default=ROOT / 'data/jolts_annual.csv')
@@ -127,6 +150,8 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / 'results.json').write_text(json.dumps(results, indent=2) + '\n', encoding='utf-8', newline='\n')
     (args.out / 'sector-changes.svg').write_text(chart(periods), encoding='utf-8', newline='\n')
+    dashboard = render_dashboard(rows, results['source_snapshot_sha256'])
+    (args.out / 'dashboard.html').write_text(dashboard, encoding='utf-8', newline='\n')
     with (args.out / 'sector-changes.csv').open('w', newline='', encoding='utf-8') as output:
         keys = ('start_year', 'end_year', *periods[0]['national'].keys())
         writer = csv.DictWriter(output, fieldnames=keys, lineterminator='\n')

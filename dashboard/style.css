@@ -1,0 +1,46 @@
+
+:root { color-scheme: light; --paper: #faf8f1; --ink: #172725; --muted: #52615b; --line: #cbd1c6; --teal: #1c6e65; --rust: #a24925; --wash: #edf1e8; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 "Segoe UI", Arial, sans-serif; }
+main { max-width: 76rem; margin: auto; padding: 0 clamp(1rem, 4vw, 3rem) 2rem; }
+.masthead { border-bottom: 1px solid var(--ink); padding-bottom: 1.35rem; }
+.edition { display: flex; gap: .7rem; justify-content: space-between; border-top: 5px solid var(--ink); border-bottom: 1px solid var(--line); padding: .65rem 0; }
+.edition, .eyebrow, small { color: var(--muted); font: 700 .77rem/1.25 "Consolas", monospace; text-transform: uppercase; letter-spacing: .08em; }
+h1, h2 { margin: 0; font-family: Georgia, serif; line-height: 1.12; font-weight: 400; text-wrap: balance; }
+h1 { font-size: clamp(2.45rem, 6vw, 4.2rem); margin-top: 1.35rem; }
+h2 { font-size: clamp(1.65rem, 3vw, 2.25rem); }
+.dek { margin: .65rem 0 0; color: var(--muted); max-width: 46rem; }
+.controls { display: grid; grid-template-columns: minmax(6rem, .7fr) minmax(6rem, .7fr) minmax(10rem, 1.5fr) auto; gap: .85rem; align-items: end; padding: 1rem 0; }
+label { display: grid; gap: .25rem; font-size: .9rem; font-weight: 650; min-width: 0; }
+select, button { font: inherit; color: inherit; min-height: 44px; max-width: 100%; }
+select { width: 100%; border: 1px solid #82928a; background: #fffdf7; border-radius: .25rem; padding: .45rem .55rem; }
+button { cursor: pointer; }
+#download { border: 1px solid var(--ink); border-radius: .25rem; background: var(--ink); color: var(--paper); padding: .55rem .85rem; font-weight: 650; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.national { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; background: var(--wash); border-block: 1px solid var(--line); padding: .9rem 1rem; font-variant-numeric: tabular-nums; }
+.national p { display: grid; align-content: start; margin: 0; gap: .15rem; }
+.national strong { font: 400 clamp(1.25rem, 3vw, 2.05rem)/1.17 Georgia, serif; }
+.national span, .hint { color: var(--muted); font-size: .88rem; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: clamp(1rem, 4vw, 2.8rem); margin: 1.6rem 0; }
+.eyebrow { margin: 0 0 .4rem; }
+.hint { margin: .45rem 0 .75rem; }
+.rank-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.rank-button { background: transparent; border: 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(2.75rem, 1fr) minmax(4.6rem, auto); gap: .65rem; align-items: center; text-align: left; padding: .32rem .45rem; width: 100%; font-size: .88rem; line-height: 1.25; }
+.rank-button:hover, .rank-button[aria-pressed="true"] { background: var(--wash); }
+.rank-button[aria-pressed="true"] .sector-name { font-weight: 750; }
+.rank-button strong { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bar { position: relative; height: .8rem; background: #eeeee5; }
+.bar::before { content: ""; position: absolute; left: 50%; top: -.18rem; bottom: -.18rem; border-left: 1px solid #7b8b83; }
+.bar i { position: absolute; top: .12rem; bottom: .12rem; background: var(--teal); }
+.bar i.positive { background: var(--rust); }
+.detail { border-left: 1px solid var(--line); padding-left: clamp(1rem, 3vw, 2rem); }
+.detail label { margin: .9rem 0; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-weight: 650; margin-bottom: .35rem; }
+th, td { text-align: right; padding: .54rem .45rem; border-bottom: 1px solid var(--line); }
+th:first-child { text-align: left; }
+tbody tr.endpoint { background: var(--wash); font-weight: 650; }
+footer { border-top: 1px solid var(--ink); color: var(--muted); font-size: .84rem; }
+footer a { color: var(--teal); text-underline-offset: .16em; }
+@media (max-width: 48rem) { .workspace { grid-template-columns: minmax(0, 1fr); } .detail { border-left: 0; border-top: 1px solid var(--line); padding: 1rem 0 0; } }
+@media (max-width: 36rem) { .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; } .national { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; } .national p:first-child { grid-column: 1 / -1; } .rank-button { gap: .38rem; } }

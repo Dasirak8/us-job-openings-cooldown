@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U.S. Job Openings Explorer</title>
+<style>
+:root { color-scheme: light; --paper: #faf8f1; --ink: #172725; --muted: #52615b; --line: #cbd1c6; --teal: #1c6e65; --rust: #a24925; --wash: #edf1e8; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 "Segoe UI", Arial, sans-serif; }
+main { max-width: 76rem; margin: auto; padding: 0 clamp(1rem, 4vw, 3rem) 2rem; }
+.masthead { border-bottom: 1px solid var(--ink); padding-bottom: 1.35rem; }
+.edition { display: flex; gap: .7rem; justify-content: space-between; border-top: 5px solid var(--ink); border-bottom: 1px solid var(--line); padding: .65rem 0; }
+.edition, .eyebrow, small { color: var(--muted); font: 700 .77rem/1.25 "Consolas", monospace; text-transform: uppercase; letter-spacing: .08em; }
+h1, h2 { margin: 0; font-family: Georgia, serif; line-height: 1.12; font-weight: 400; text-wrap: balance; }
+h1 { font-size: clamp(2.45rem, 6vw, 4.2rem); margin-top: 1.35rem; }
+h2 { font-size: clamp(1.65rem, 3vw, 2.25rem); }
+.dek { margin: .65rem 0 0; color: var(--muted); max-width: 46rem; }
+.controls { display: grid; grid-template-columns: minmax(6rem, .7fr) minmax(6rem, .7fr) minmax(10rem, 1.5fr) auto; gap: .85rem; align-items: end; padding: 1rem 0; }
+label { display: grid; gap: .25rem; font-size: .9rem; font-weight: 650; min-width: 0; }
+select, button { font: inherit; color: inherit; min-height: 44px; max-width: 100%; }
+select { width: 100%; border: 1px solid #82928a; background: #fffdf7; border-radius: .25rem; padding: .45rem .55rem; }
+button { cursor: pointer; }
+#download { border: 1px solid var(--ink); border-radius: .25rem; background: var(--ink); color: var(--paper); padding: .55rem .85rem; font-weight: 650; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.national { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; background: var(--wash); border-block: 1px solid var(--line); padding: .9rem 1rem; font-variant-numeric: tabular-nums; }
+.national p { display: grid; align-content: start; margin: 0; gap: .15rem; }
+.national strong { font: 400 clamp(1.25rem, 3vw, 2.05rem)/1.17 Georgia, serif; }
+.national span, .hint { color: var(--muted); font-size: .88rem; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: clamp(1rem, 4vw, 2.8rem); margin: 1.6rem 0; }
+.eyebrow { margin: 0 0 .4rem; }
+.hint { margin: .45rem 0 .75rem; }
+.rank-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.rank-button { background: transparent; border: 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(2.75rem, 1fr) minmax(4.6rem, auto); gap: .65rem; align-items: center; text-align: left; padding: .32rem .45rem; width: 100%; font-size: .88rem; line-height: 1.25; }
+.rank-button:hover, .rank-button[aria-pressed="true"] { background: var(--wash); }
+.rank-button[aria-pressed="true"] .sector-name { font-weight: 750; }
+.rank-button strong { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bar { position: relative; height: .8rem; background: #eeeee5; }
+.bar::before { content: ""; position: absolute; left: 50%; top: -.18rem; bottom: -.18rem; border-left: 1px solid #7b8b83; }
+.bar i { position: absolute; top: .12rem; bottom: .12rem; background: var(--teal); }
+.bar i.positive { background: var(--rust); }
+.detail { border-left: 1px solid var(--line); padding-left: clamp(1rem, 3vw, 2rem); }
+.detail label { margin: .9rem 0; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-weight: 650; margin-bottom: .35rem; }
+th, td { text-align: right; padding: .54rem .45rem; border-bottom: 1px solid var(--line); }
+th:first-child { text-align: left; }
+tbody tr.endpoint { background: var(--wash); font-weight: 650; }
+footer { border-top: 1px solid var(--ink); color: var(--muted); font-size: .84rem; }
+footer a { color: var(--teal); text-underline-offset: .16em; }
+@media (max-width: 48rem) { .workspace { grid-template-columns: minmax(0, 1fr); } .detail { border-left: 0; border-top: 1px solid var(--line); padding: 1rem 0 0; } }
+@media (max-width: 36rem) { .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; } .national { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; } .national p:first-child { grid-column: 1 / -1; } .rank-button { gap: .38rem; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="edition"><span>Labor market brief</span><span>01 / United States</span></div>
+    <h1>U.S. Job Openings Explorer</h1>
+    <p class="dek">Which industries gained or lost openings? Compare annual averages across <span id="coverage">the study period</span>.</p>
+  </header>
+  <noscript><p>Enable JavaScript to use the explorer. See the repository for the static chart and data.</p></noscript>
+  <div id="explorer" hidden>
+    <form id="controls" class="controls" aria-label="Comparison settings">
+      <label for="start-year">Start year<select id="start-year"></select></label>
+      <label for="end-year">End year<select id="end-year"></select></label>
+      <label for="metric">Rank sectors by<select id="metric"><option value="count">Openings change</option><option value="rate">Rate change</option></select></label>
+      <button type="button" id="download">Download CSV</button>
+    </form>
+    <div class="national" aria-label="National benchmark" aria-live="polite" aria-atomic="true">
+      <p><small id="window-label"></small><strong>United States</strong></p>
+      <p><small>Openings change</small><strong id="national-count"></strong><span id="count-endpoints"></span></p>
+      <p><small>Rate change</small><strong id="national-rate"></strong><span id="rate-endpoints"></span></p>
+    </div>
+    <div class="workspace">
+      <section class="ranking" aria-labelledby="rank-title">
+        <p class="eyebrow">01 / Compare</p>
+        <h2 id="rank-title">Change by sector</h2>
+        <p id="rank-unit" class="hint"></p>
+        <ul id="rank-list" class="rank-list" aria-label="Sector ranking"></ul>
+        <p id="reconciliation" class="hint"></p>
+      </section>
+      <section class="detail" aria-labelledby="detail-title">
+        <p class="eyebrow">02 / Inspect</p>
+        <h2 id="detail-title">Sector trend</h2>
+        <label for="sector">Sector<select id="sector"></select></label>
+        <table>
+          <caption id="trend-caption"></caption>
+          <thead><tr><th scope="col">Year</th><th scope="col">Openings</th><th scope="col">Rate</th></tr></thead>
+          <tbody id="trend-body"></tbody>
+        </table>
+        <p id="sector-context" class="hint" aria-live="polite"></p>
+      </section>
+    </div>
+  </div>
+  <footer>
+    <p><strong>Data:</strong> <a href="https://www.bls.gov/news.release/archives/jolts_03132026.htm">BLS JOLTS, March 13, 2026 release</a>, tables 15 and 16. Not seasonally adjusted. Later revisions are outside this study.</p>
+    <p>Openings are annual average stocks, not annual hires. Rates are not additive. Sector rankings are descriptive and do not test statistical significance.</p>
+  </footer>
+</main>
+<script id="snapshot" type="application/json">{"years":[2021,2022,2023,2024,2025],"series":{"Total":[[9984,64],[11178,68],[9268,56],[7660,46],[7089,43]],"Mining and logging":[[27,46],[37,57],[30,46],[24,36],[19,30]],"Construction":[[344,44],[400,49],[387,46],[301,35],[240,28]],"Manufacturing":[[821,62],[845,62],[603,45],[483,36],[407,31]],"Trade, transportation, and utilities":[[1800,61],[1791,59],[1448,48],[1000,34],[1057,35]],"Information":[[178,58],[224,68],[137,43],[123,40],[121,41]],"Financial activities":[[432,47],[558,58],[467,48],[437,46],[389,41]],"Professional and business services":[[1861,80],[2145,87],[1602,66],[1313,55],[1246,53]],"Private education and health services":[[1789,70],[2171,82],[1930,71],[1741,62],[1551,54]],"Leisure and hospitality":[[1425,91],[1594,92],[1277,72],[1021,57],[995,56]],"Other services":[[393,67],[367,61],[353,57],[294,47],[274,44]],"Government":[[912,40],[1046,45],[1034,43],[925,38],[790,33]]},"source_snapshot_sha256":"fb94506c3a0a13014eca5121e8aa64cf960dc30635df9d5de52b08f9dec67e10","comparisons":[{"start_year":2021,"end_year":2022,"national":{"group_name":"Total","start_k":9984,"end_k":11178,"change_k":1194,"rate_change_tenths":4,"share_of_national_change_pct":null},"sectors":[{"group_name":"Other services","start_k":393,"end_k":367,"change_k":-26,"rate_change_tenths":-6,"share_of_national_change_pct":-2.1775544388609713},{"group_name":"Trade, transportation, and utilities","start_k":1800,"end_k":1791,"change_k":-9,"rate_change_tenths":-2,"share_of_national_change_pct":-0.7537688442211056},{"group_name":"Mining and logging","start_k":27,"end_k":37,"change_k":10,"rate_change_tenths":11,"share_of_national_change_pct":0.8375209380234506},{"group_name":"Manufacturing","start_k":821,"end_k":845,"change_k":24,"rate_change_tenths":0,"share_of_national_change_pct":2.0100502512562812},{"group_name":"Information","start_k":178,"end_k":224,"change_k":46,"rate_change_tenths":10,"share_of_national_change_pct":3.852596314907873},{"group_name":"Construction","start_k":344,"end_k":400,"change_k":56,"rate_change_tenths":5,"share_of_national_change_pct":4.690117252931323},{"group_name":"Financial activities","start_k":432,"end_k":558,"change_k":126,"rate_change_tenths":11,"share_of_national_change_pct":10.552763819095478},{"group_name":"Government","start_k":912,"end_k":1046,"change_k":134,"rate_change_tenths":5,"share_of_national_change_pct":11.222780569514239},{"group_name":"Leisure and hospitality","start_k":1425,"end_k":1594,"change_k":169,"rate_change_tenths":1,"share_of_national_change_pct":14.154103852596315},{"group_name":"Professional and business services","start_k":1861,"end_k":2145,"change_k":284,"rate_change_tenths":7,"share_of_national_change_pct":23.785594639865998},{"group_name":"Private education and health services","start_k":1789,"end_k":2171,"change_k":382,"rate_change_tenths":12,"share_of_national_change_pct":31.99329983249581}],"residual_start_k":2,"residual_end_k":0,"residual_change_k":-2},{"start_year":2021,"end_year":2023,"national":{"group_name":"Total","start_k":9984,"end_k":9268,"change_k":-716,"rate_change_tenths":-8,"share_of_national_change_pct":null},"sectors":[{"group_name":"Trade, transportation, and utilities","start_k":1800,"end_k":1448,"change_k":-352,"rate_change_tenths":-13,"share_of_national_change_pct":49.16201117318436},{"group_name":"Professional and business services","start_k":1861,"end_k":1602,"change_k":-259,"rate_change_tenths":-14,"share_of_national_change_pct":36.1731843575419},{"group_name":"Manufacturing","start_k":821,"end_k":603,"change_k":-218,"rate_change_tenths":-17,"share_of_national_change_pct":30.446927374301676},{"group_name":"Leisure and hospitality","start_k":1425,"end_k":1277,"change_k":-148,"rate_change_tenths":-19,"share_of_national_change_pct":20.670391061452513},{"group_name":"Information","start_k":178,"end_k":137,"change_k":-41,"rate_change_tenths":-15,"share_of_national_change_pct":5.726256983240224},{"group_name":"Other services","start_k":393,"end_k":353,"change_k":-40,"rate_change_tenths":-10,"share_of_national_change_pct":5.58659217877095},{"group_name":"Mining and logging","start_k":27,"end_k":30,"change_k":3,"rate_change_tenths":0,"share_of_national_change_pct":-0.41899441340782123},{"group_name":"Financial activities","start_k":432,"end_k":467,"change_k":35,"rate_change_tenths":1,"share_of_national_change_pct":-4.888268156424581},{"group_name":"Construction","start_k":344,"end_k":387,"change_k":43,"rate_change_tenths":2,"share_of_national_change_pct":-6.005586592178771},{"group_name":"Government","start_k":912,"end_k":1034,"change_k":122,"rate_change_tenths":3,"share_of_national_change_pct":-17.039106145251395},{"group_name":"Private education and health services","start_k":1789,"end_k":1930,"change_k":141,"rate_change_tenths":1,"share_of_national_change_pct":-19.692737430167597}],"residual_start_k":2,"residual_end_k":0,"residual_change_k":-2},{"start_year":2021,"end_year":2024,"national":{"group_name":"Total","start_k":9984,"end_k":7660,"change_k":-2324,"rate_change_tenths":-18,"share_of_national_change_pct":null},"sectors":[{"group_name":"Trade, transportation, and utilities","start_k":1800,"end_k":1000,"change_k":-800,"rate_change_tenths":-27,"share_of_national_change_pct":34.42340791738382},{"group_name":"Professional and business services","start_k":1861,"end_k":1313,"change_k":-548,"rate_change_tenths":-25,"share_of_national_change_pct":23.580034423407916},{"group_name":"Leisure and hospitality","start_k":1425,"end_k":1021,"change_k":-404,"rate_change_tenths":-34,"share_of_national_change_pct":17.38382099827883},{"group_name":"Manufacturing","start_k":821,"end_k":483,"change_k":-338,"rate_change_tenths":-26,"share_of_national_change_pct":14.543889845094665},{"group_name":"Other services","start_k":393,"end_k":294,"change_k":-99,"rate_change_tenths":-20,"share_of_national_change_pct":4.259896729776248},{"group_name":"Information","start_k":178,"end_k":123,"change_k":-55,"rate_change_tenths":-18,"share_of_national_change_pct":2.3666092943201376},{"group_name":"Private education and health services","start_k":1789,"end_k":1741,"change_k":-48,"rate_change_tenths":-8,"share_of_national_change_pct":2.0654044750430294},{"group_name":"Construction","start_k":344,"end_k":301,"change_k":-43,"rate_change_tenths":-9,"share_of_national_change_pct":1.8502581755593803},{"group_name":"Mining and logging","start_k":27,"end_k":24,"change_k":-3,"rate_change_tenths":-10,"share_of_national_change_pct":0.12908777969018934},{"group_name":"Financial activities","start_k":432,"end_k":437,"change_k":5,"rate_change_tenths":-1,"share_of_national_change_pct":-0.21514629948364888},{"group_name":"Government","start_k":912,"end_k":925,"change_k":13,"rate_change_tenths":-2,"share_of_national_change_pct":-0.5593803786574871}],"residual_start_k":2,"residual_end_k":-2,"residual_change_k":-4},{"start_year":2021,"end_year":2025,"national":{"group_name":"Total","start_k":9984,"end_k":7089,"change_k":-2895,"rate_change_tenths":-21,"share_of_national_change_pct":null},"sectors":[{"group_name":"Trade, transportation, and utilities","start_k":1800,"end_k":1057,"change_k":-743,"rate_change_tenths":-26,"share_of_national_change_pct":25.664939550949914},{"group_name":"Professional and business services","start_k":1861,"end_k":1246,"change_k":-615,"rate_change_tenths":-27,"share_of_national_change_pct":21.243523316062177},{"group_name":"Leisure and hospitality","start_k":1425,"end_k":995,"change_k":-430,"rate_change_tenths":-35,"share_of_national_change_pct":14.853195164075993},{"group_name":"Manufacturing","start_k":821,"end_k":407,"change_k":-414,"rate_change_tenths":-31,"share_of_national_change_pct":14.300518134715025},{"group_name":"Private education and health services","start_k":1789,"end_k":1551,"change_k":-238,"rate_change_tenths":-16,"share_of_national_change_pct":8.221070811744386},{"group_name":"Government","start_k":912,"end_k":790,"change_k":-122,"rate_change_tenths":-7,"share_of_national_change_pct":4.214162348877375},{"group_name":"Other services","start_k":393,"end_k":274,"change_k":-119,"rate_change_tenths":-23,"share_of_national_change_pct":4.110535405872193},{"group_name":"Construction","start_k":344,"end_k":240,"change_k":-104,"rate_change_tenths":-16,"share_of_national_change_pct":3.592400690846287},{"group_name":"Information","start_k":178,"end_k":121,"change_k":-57,"rate_change_tenths":-17,"share_of_national_change_pct":1.9689119170984455},{"group_name":"Financial activities","start_k":432,"end_k":389,"change_k":-43,"rate_change_tenths":-6,"share_of_national_change_pct":1.4853195164075994},{"group_name":"Mining and logging","start_k":27,"end_k":19,"change_k":-8,"rate_change_tenths":-16,"share_of_national_change_pct":0.2763385146804836}],"residual_start_k":2,"residual_end_k":0,"residual_change_k":-2},{"start_year":2022,"end_year":2023,"national":{"group_name":"Total","start_k":11178,"end_k":9268,"change_k":-1910,"rate_change_tenths":-12,"share_of_national_change_pct":null},"sectors":[{"group_name":"Professional and business services","start_k":2145,"end_k":1602,"change_k":-543,"rate_change_tenths":-21,"share_of_national_change_pct":28.42931937172775},{"group_name":"Trade, transportation, and utilities","start_k":1791,"end_k":1448,"change_k":-343,"rate_change_tenths":-11,"share_of_national_change_pct":17.958115183246072},{"group_name":"Leisure and hospitality","start_k":1594,"end_k":1277,"change_k":-317,"rate_change_tenths":-20,"share_of_national_change_pct":16.596858638743456},{"group_name":"Manufacturing","start_k":845,"end_k":603,"change_k":-242,"rate_change_tenths":-17,"share_of_national_change_pct":12.670157068062828},{"group_name":"Private education and health services","start_k":2171,"end_k":1930,"change_k":-241,"rate_change_tenths":-11,"share_of_national_change_pct":12.61780104712042},{"group_name":"Financial activities","start_k":558,"end_k":467,"change_k":-91,"rate_change_tenths":-10,"share_of_national_change_pct":4.7643979057591626},{"group_name":"Information","start_k":224,"end_k":137,"change_k":-87,"rate_change_tenths":-25,"share_of_national_change_pct":4.554973821989528},{"group_name":"Other services","start_k":367,"end_k":353,"change_k":-14,"rate_change_tenths":-4,"share_of_national_change_pct":0.7329842931937173},{"group_name":"Construction","start_k":400,"end_k":387,"change_k":-13,"rate_change_tenths":-3,"share_of_national_change_pct":0.680628272251309},{"group_name":"Government","start_k":1046,"end_k":1034,"change_k":-12,"rate_change_tenths":-2,"share_of_national_change_pct":0.6282722513089005},{"group_name":"Mining and logging","start_k":37,"end_k":30,"change_k":-7,"rate_change_tenths":-11,"share_of_national_change_pct":0.36649214659685864}],"residual_start_k":0,"residual_end_k":0,"residual_change_k":0},{"start_year":2022,"end_year":2024,"national":{"group_name":"Total","start_k":11178,"end_k":7660,"change_k":-3518,"rate_change_tenths":-22,"share_of_national_change_pct":null},"sectors":[{"group_name":"Professional and business services","start_k":2145,"end_k":1313,"change_k":-832,"rate_change_tenths":-32,"share_of_national_change_pct":23.649801023308697},{"group_name":"Trade, transportation, and utilities","start_k":1791,"end_k":1000,"change_k":-791,"rate_change_tenths":-25,"share_of_national_change_pct":22.484366117111996},{"group_name":"Leisure and hospitality","start_k":1594,"end_k":1021,"change_k":-573,"rate_change_tenths":-35,"share_of_national_change_pct":16.287663445139284},{"group_name":"Private education and health services","start_k":2171,"end_k":1741,"change_k":-430,"rate_change_tenths":-20,"share_of_national_change_pct":12.222853894258101},{"group_name":"Manufacturing","start_k":845,"end_k":483,"change_k":-362,"rate_change_tenths":-26,"share_of_national_change_pct":10.289937464468448},{"group_name":"Financial activities","start_k":558,"end_k":437,"change_k":-121,"rate_change_tenths":-12,"share_of_national_change_pct":3.4394542353610005},{"group_name":"Government","start_k":1046,"end_k":925,"change_k":-121,"rate_change_tenths":-7,"share_of_national_change_pct":3.4394542353610005},{"group_name":"Information","start_k":224,"end_k":123,"change_k":-101,"rate_change_tenths":-28,"share_of_national_change_pct":2.8709494030699263},{"group_name":"Construction","start_k":400,"end_k":301,"change_k":-99,"rate_change_tenths":-14,"share_of_national_change_pct":2.8140989198408186},{"group_name":"Other services","start_k":367,"end_k":294,"change_k":-73,"rate_change_tenths":-14,"share_of_national_change_pct":2.075042637862422},{"group_name":"Mining and logging","start_k":37,"end_k":24,"change_k":-13,"rate_change_tenths":-21,"share_of_national_change_pct":0.3695281409891984}],"residual_start_k":0,"residual_end_k":-2,"residual_change_k":-2},{"start_year":2022,"end_year":2025,"national":{"group_name":"Total","start_k":11178,"end_k":7089,"change_k":-4089,"rate_change_tenths":-25,"share_of_national_change_pct":null},"sectors":[{"group_name":"Professional and business services","start_k":2145,"end_k":1246,"change_k":-899,"rate_change_tenths":-34,"share_of_national_change_pct":21.98581560283688},{"group_name":"Trade, transportation, and utilities","start_k":1791,"end_k":1057,"change_k":-734,"rate_change_tenths":-24,"share_of_national_change_pct":17.950599168500855},{"group_name":"Private education and health services","start_k":2171,"end_k":1551,"change_k":-620,"rate_change_tenths":-28,"share_of_national_change_pct":15.16263145023233},{"group_name":"Leisure and hospitality","start_k":1594,"end_k":995,"change_k":-599,"rate_change_tenths":-36,"share_of_national_change_pct":14.649058449498655},{"group_name":"Manufacturing","start_k":845,"end_k":407,"change_k":-438,"rate_change_tenths":-31,"share_of_national_change_pct":10.711665443873807},{"group_name":"Government","start_k":1046,"end_k":790,"change_k":-256,"rate_change_tenths":-12,"share_of_national_change_pct":6.260699437515285},{"group_name":"Financial activities","start_k":558,"end_k":389,"change_k":-169,"rate_change_tenths":-17,"share_of_national_change_pct":4.1330398630472},{"group_name":"Construction","start_k":400,"end_k":240,"change_k":-160,"rate_change_tenths":-21,"share_of_national_change_pct":3.912937148447053},{"group_name":"Information","start_k":224,"end_k":121,"change_k":-103,"rate_change_tenths":-27,"share_of_national_change_pct":2.5189532893127904},{"group_name":"Other services","start_k":367,"end_k":274,"change_k":-93,"rate_change_tenths":-17,"share_of_national_change_pct":2.27439471753485},{"group_name":"Mining and logging","start_k":37,"end_k":19,"change_k":-18,"rate_change_tenths":-27,"share_of_national_change_pct":0.4402054292002935}],"residual_start_k":0,"residual_end_k":0,"residual_change_k":0},{"start_year":2023,"end_year":2024,"national":{"group_name":"Total","start_k":9268,"end_k":7660,"change_k":-1608,"rate_change_tenths":-10,"share_of_national_change_pct":null},"sectors":[{"group_name":"Trade, transportation, and utilities","start_k":1448,"end_k":1000,"change_k":-448,"rate_change_tenths":-14,"share_of_national_change_pct":27.860696517412936},{"group_name":"Professional and business services","start_k":1602,"end_k":1313,"change_k":-289,"rate_change_tenths":-11,"share_of_national_change_pct":17.9726368159204},{"group_name":"Leisure and hospitality","start_k":1277,"end_k":1021,"change_k":-256,"rate_change_tenths":-15,"share_of_national_change_pct":15.92039800995025},{"group_name":"Private education and health services","start_k":1930,"end_k":1741,"change_k":-189,"rate_change_tenths":-9,"share_of_national_change_pct":11.753731343283581},{"group_name":"Manufacturing","start_k":603,"end_k":483,"change_k":-120,"rate_change_tenths":-9,"share_of_national_change_pct":7.462686567164179},{"group_name":"Government","start_k":1034,"end_k":925,"change_k":-109,"rate_change_tenths":-5,"share_of_national_change_pct":6.778606965174129},{"group_name":"Construction","start_k":387,"end_k":301,"change_k":-86,"rate_change_tenths":-11,"share_of_national_change_pct":5.348258706467662},{"group_name":"Other services","start_k":353,"end_k":294,"change_k":-59,"rate_change_tenths":-10,"share_of_national_change_pct":3.6691542288557213},{"group_name":"Financial activities","start_k":467,"end_k":437,"change_k":-30,"rate_change_tenths":-2,"share_of_national_change_pct":1.8656716417910448},{"group_name":"Information","start_k":137,"end_k":123,"change_k":-14,"rate_change_tenths":-3,"share_of_national_change_pct":0.8706467661691543},{"group_name":"Mining and logging","start_k":30,"end_k":24,"change_k":-6,"rate_change_tenths":-10,"share_of_national_change_pct":0.373134328358209}],"residual_start_k":0,"residual_end_k":-2,"residual_change_k":-2},{"start_year":2023,"end_year":2025,"national":{"group_name":"Total","start_k":9268,"end_k":7089,"change_k":-2179,"rate_change_tenths":-13,"share_of_national_change_pct":null},"sectors":[{"group_name":"Trade, transportation, and utilities","start_k":1448,"end_k":1057,"change_k":-391,"rate_change_tenths":-13,"share_of_national_change_pct":17.94401101422671},{"group_name":"Private education and health services","start_k":1930,"end_k":1551,"change_k":-379,"rate_change_tenths":-17,"share_of_national_change_pct":17.39329967875172},{"group_name":"Professional and business services","start_k":1602,"end_k":1246,"change_k":-356,"rate_change_tenths":-13,"share_of_national_change_pct":16.337769619091326},{"group_name":"Leisure and hospitality","start_k":1277,"end_k":995,"change_k":-282,"rate_change_tenths":-16,"share_of_national_change_pct":12.94171638366223},{"group_name":"Government","start_k":1034,"end_k":790,"change_k":-244,"rate_change_tenths":-10,"share_of_national_change_pct":11.1977971546581},{"group_name":"Manufacturing","start_k":603,"end_k":407,"change_k":-196,"rate_change_tenths":-14,"share_of_national_change_pct":8.994951812758146},{"group_name":"Construction","start_k":387,"end_k":240,"change_k":-147,"rate_change_tenths":-18,"share_of_national_change_pct":6.746213859568609},{"group_name":"Other services","start_k":353,"end_k":274,"change_k":-79,"rate_change_tenths":-13,"share_of_national_change_pct":3.6255162918770076},{"group_name":"Financial activities","start_k":467,"end_k":389,"change_k":-78,"rate_change_tenths":-7,"share_of_national_change_pct":3.5796236805874253},{"group_name":"Information","start_k":137,"end_k":121,"change_k":-16,"rate_change_tenths":-2,"share_of_national_change_pct":0.7342817806333181},{"group_name":"Mining and logging","start_k":30,"end_k":19,"change_k":-11,"rate_change_tenths":-16,"share_of_national_change_pct":0.5048187241854062}],"residual_start_k":0,"residual_end_k":0,"residual_change_k":0},{"start_year":2024,"end_year":2025,"national":{"group_name":"Total","start_k":7660,"end_k":7089,"change_k":-571,"rate_change_tenths":-3,"share_of_national_change_pct":null},"sectors":[{"group_name":"Private education and health services","start_k":1741,"end_k":1551,"change_k":-190,"rate_change_tenths":-8,"share_of_national_change_pct":33.274956217162874},{"group_name":"Government","start_k":925,"end_k":790,"change_k":-135,"rate_change_tenths":-5,"share_of_national_change_pct":23.642732049036777},{"group_name":"Manufacturing","start_k":483,"end_k":407,"change_k":-76,"rate_change_tenths":-5,"share_of_national_change_pct":13.309982486865149},{"group_name":"Professional and business services","start_k":1313,"end_k":1246,"change_k":-67,"rate_change_tenths":-2,"share_of_national_change_pct":11.733800350262698},{"group_name":"Construction","start_k":301,"end_k":240,"change_k":-61,"rate_change_tenths":-7,"share_of_national_change_pct":10.683012259194395},{"group_name":"Financial activities","start_k":437,"end_k":389,"change_k":-48,"rate_change_tenths":-5,"share_of_national_change_pct":8.40630472854641},{"group_name":"Leisure and hospitality","start_k":1021,"end_k":995,"change_k":-26,"rate_change_tenths":-1,"share_of_national_change_pct":4.553415061295972},{"group_name":"Other services","start_k":294,"end_k":274,"change_k":-20,"rate_change_tenths":-3,"share_of_national_change_pct":3.502626970227671},{"group_name":"Mining and logging","start_k":24,"end_k":19,"change_k":-5,"rate_change_tenths":-6,"share_of_national_change_pct":0.8756567425569177},{"group_name":"Information","start_k":123,"end_k":121,"change_k":-2,"rate_change_tenths":1,"share_of_national_change_pct":0.3502626970227671},{"group_name":"Trade, transportation, and utilities","start_k":1000,"end_k":1057,"change_k":57,"rate_change_tenths":1,"share_of_national_change_pct":-9.982486865148863}],"residual_start_k":-2,"residual_end_k":0,"residual_change_k":2}]}</script>
+<script>
+(() => {
+  "use strict";
+  const byId = id => document.getElementById(id);
+  const data = JSON.parse(byId("snapshot").textContent);
+  const { years, series, comparisons } = data;
+  const windows = new Map(comparisons.map(p => [`${p.start_year}-${p.end_year}`, p]));
+  const start = byId("start-year");
+  const end = byId("end-year");
+  const metric = byId("metric");
+  const sector = byId("sector");
+  const list = byId("rank-list");
+  const formatCount = new Intl.NumberFormat("en-US");
+  const count = k => formatCount.format(k * 1000);
+  const rate = t => `${(t / 10).toFixed(1)}%`;
+  const signed = (n, format) => `${n < 0 ? "−" : n > 0 ? "+" : ""}${format(Math.abs(n))}`;
+  const deltaCount = n => signed(n, count);
+  const deltaRate = t => signed(t, x => `${(x / 10).toFixed(1)} pp`);
+  const current = () => windows.get(`${start.value}-${end.value}`);
+
+  function text(tag, value, className) {
+    const node = document.createElement(tag);
+    node.textContent = value;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function renderTrend(p) {
+    const name = sector.value;
+    byId("trend-caption").textContent = name;
+    byId("trend-body").replaceChildren(...series[name].map(([openings, r], i) => {
+      const year = years[i];
+      const endpoint = year === p.start_year || year === p.end_year;
+      const tr = document.createElement("tr");
+      const heading = text("th", year);
+      heading.scope = "row";
+      if (endpoint) {
+        tr.className = "endpoint";
+        heading.setAttribute("aria-label", `${year}, ${year === p.start_year ? "start" : "end"} year`);
+      }
+      tr.append(heading, text("td", count(openings)), text("td", rate(r)));
+      return tr;
+    }));
+    for (const button of list.querySelectorAll("button")) {
+      button.setAttribute("aria-pressed", String(button.dataset.sector === name));
+    }
+    const i = years.indexOf(p.end_year);
+    const gap = series[name][i][1] - series.Total[i][1];
+    const benchmark = gap ? `${(Math.abs(gap) / 10).toFixed(1)} pp ${gap > 0 ? "above" : "below"} the U.S. rate` : "equal to the U.S. rate";
+    byId("sector-context").textContent = `In ${p.end_year}, ${name} was at ${rate(series[name][i][1])}, ${benchmark} (${rate(series.Total[i][1])}).`;
+  }
+
+  function renderComparison() {
+    for (const opt of start.options) opt.disabled = Number(opt.value) >= Number(end.value);
+    for (const opt of end.options) opt.disabled = Number(opt.value) <= Number(start.value);
+    const p = current();
+    const n = p.national;
+    const byRate = metric.value === "rate";
+    const key = byRate ? "rate_change_tenths" : "change_k";
+    const format = byRate ? deltaRate : deltaCount;
+    const rows = [...p.sectors].sort((a, b) => a[key] - b[key] || a.group_name.localeCompare(b.group_name, "en"));
+    const max = Math.max(1, ...rows.map(r => Math.abs(r[key])));
+    byId("window-label").textContent = `${p.start_year} → ${p.end_year}`;
+    byId("national-count").textContent = deltaCount(n.change_k);
+    byId("national-rate").textContent = deltaRate(n.rate_change_tenths);
+    byId("count-endpoints").textContent = `${count(n.start_k)} → ${count(n.end_k)}`;
+    byId("rate-endpoints").textContent = `${rate(series.Total[years.indexOf(p.start_year)][1])} → ${rate(series.Total[years.indexOf(p.end_year)][1])}`;
+    byId("rank-unit").textContent = byRate ? "Percentage-point change in the openings rate, largest decline first." : "Change in the number of openings, largest decline first.";
+    byId("reconciliation").textContent = byRate ? "Sector rate changes cannot be added to get the national rate change." : `Published U.S. change minus the sum of sector changes: ${deltaCount(p.residual_change_k)} openings.`;
+    list.replaceChildren(...rows.map(row => {
+      const li = document.createElement("li");
+      const button = text("button", "", "rank-button");
+      button.type = "button";
+      button.dataset.sector = row.group_name;
+      const bar = text("span", "", "bar");
+      bar.setAttribute("aria-hidden", "true");
+      const fill = text("i", "", row[key] > 0 ? "positive" : "");
+      const width = 50 * Math.abs(row[key]) / max;
+      fill.style.width = `${width}%`;
+      fill.style.left = `${row[key] < 0 ? 50 - width : 50}%`;
+      bar.append(fill);
+      button.append(text("span", row.group_name, "sector-name"), bar, text("strong", format(row[key])));
+      button.addEventListener("click", () => {
+        sector.value = row.group_name;
+        renderTrend(p);
+      });
+      li.append(button);
+      return li;
+    }));
+    renderTrend(p);
+  }
+
+  function download() {
+    const p = current();
+    const i = years.indexOf(p.start_year);
+    const j = years.indexOf(p.end_year);
+    const rows = [["start_year", "end_year", "group_name", "start_openings", "end_openings", "change_openings", "start_rate_pct", "end_rate_pct", "rate_change_pp", "share_of_us_count_change_pct"]];
+    for (const r of [p.national, ...p.sectors]) {
+      const s = series[r.group_name];
+      rows.push([p.start_year, p.end_year, r.group_name, r.start_k * 1000, r.end_k * 1000,
+        r.change_k * 1000, (s[i][1] / 10).toFixed(1), (s[j][1] / 10).toFixed(1),
+        (r.rate_change_tenths / 10).toFixed(1), r.share_of_national_change_pct?.toFixed(4) ?? ""]);
+    }
+    const eol = String.fromCharCode(13, 10);
+    const csv = rows.map(row => row.map(v => `"${String(v).replaceAll('"', '""')}"`).join(",")).join(eol) + eol;
+    const href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = href;
+    a.download = `jolts-${p.start_year}-${p.end_year}.csv`;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(href), 30_000);
+  }
+
+  for (const y of years) {
+    start.add(new Option(y, y));
+    end.add(new Option(y, y));
+  }
+  for (const name of Object.keys(series).filter(name => name !== "Total").sort()) {
+    sector.add(new Option(name, name));
+  }
+  start.value = String(years[1]);
+  end.value = String(years.at(-1));
+  sector.value = current().sectors[0].group_name;
+  byId("coverage").textContent = `${years[0]}–${years.at(-1)}`;
+  for (const input of [start, end, metric]) input.addEventListener("change", renderComparison);
+  sector.addEventListener("change", () => renderTrend(current()));
+  byId("download").addEventListener("click", download);
+  renderComparison();
+  byId("explorer").hidden = false;
+})();
+</script>
+</body>
+</html>

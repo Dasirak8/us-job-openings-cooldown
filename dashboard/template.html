@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U.S. Job Openings Explorer</title>
+<style>/* INCLUDE:css */</style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="edition"><span>Labor market brief</span><span>01 / United States</span></div>
+    <h1>U.S. Job Openings Explorer</h1>
+    <p class="dek">Which industries gained or lost openings? Compare annual averages across <span id="coverage">the study period</span>.</p>
+  </header>
+  <noscript><p>Enable JavaScript to use the explorer. See the repository for the static chart and data.</p></noscript>
+  <div id="explorer" hidden>
+    <form id="controls" class="controls" aria-label="Comparison settings">
+      <label for="start-year">Start year<select id="start-year"></select></label>
+      <label for="end-year">End year<select id="end-year"></select></label>
+      <label for="metric">Rank sectors by<select id="metric"><option value="count">Openings change</option><option value="rate">Rate change</option></select></label>
+      <button type="button" id="download">Download CSV</button>
+    </form>
+    <div class="national" aria-label="National benchmark" aria-live="polite" aria-atomic="true">
+      <p><small id="window-label"></small><strong>United States</strong></p>
+      <p><small>Openings change</small><strong id="national-count"></strong><span id="count-endpoints"></span></p>
+      <p><small>Rate change</small><strong id="national-rate"></strong><span id="rate-endpoints"></span></p>
+    </div>
+    <div class="workspace">
+      <section class="ranking" aria-labelledby="rank-title">
+        <p class="eyebrow">01 / Compare</p>
+        <h2 id="rank-title">Change by sector</h2>
+        <p id="rank-unit" class="hint"></p>
+        <ul id="rank-list" class="rank-list" aria-label="Sector ranking"></ul>
+        <p id="reconciliation" class="hint"></p>
+      </section>
+      <section class="detail" aria-labelledby="detail-title">
+        <p class="eyebrow">02 / Inspect</p>
+        <h2 id="detail-title">Sector trend</h2>
+        <label for="sector">Sector<select id="sector"></select></label>
+        <table>
+          <caption id="trend-caption"></caption>
+          <thead><tr><th scope="col">Year</th><th scope="col">Openings</th><th scope="col">Rate</th></tr></thead>
+          <tbody id="trend-body"></tbody>
+        </table>
+        <p id="sector-context" class="hint" aria-live="polite"></p>
+      </section>
+    </div>
+  </div>
+  <footer>
+    <p><strong>Data:</strong> <a href="https://www.bls.gov/news.release/archives/jolts_03132026.htm">BLS JOLTS, March 13, 2026 release</a>, tables 15 and 16. Not seasonally adjusted. Later revisions are outside this study.</p>
+    <p>Openings are annual average stocks, not annual hires. Rates are not additive. Sector rankings are descriptive and do not test statistical significance.</p>
+  </footer>
+</main>
+<script id="snapshot" type="application/json">/* INCLUDE:data */</script>
+<script>/* INCLUDE:js */</script>
+</body>
+</html>

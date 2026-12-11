@@ -6,6 +6,12 @@ Annual average openings fell from **11.178 million in 2022 to 7.089 million in 2
 
 ![Two aligned charts comparing sector changes in annual average openings. Professional and business services had the largest decline from 2022 to 2025, and private education and health services led from 2024 to 2025.](reports/sector-changes.svg)
 
+## Explore the data
+
+[Download the interactive dashboard](reports/dashboard.html) using GitHub’s **Download raw file** button, then open it in your browser. It works offline, with nothing to install. Choose any two years from 2021–2025, rank sectors by changes in opening counts or in percentage points, and select a sector to see all five annual readings. **Download CSV** exports the national and sector comparisons for the selected years, with opening counts and rates in separate columns.
+
+Try **2024 → 2025** to see the offset from trade, transportation, and utilities. Switch to **Rate change** to compare sectors on a percentage-point basis instead of by their change in number of openings.
+
 ## What changed
 
 | Measure | 2022 → 2025 | 2024 → 2025 |
@@ -39,7 +45,7 @@ python -m unittest discover -s tests -v
 python analysis.py
 ```
 
-This regenerates the three `reports/` artifacts under `build/`. To regenerate the input as well, install Poppler (`pdftotext` on PATH) and run:
+This regenerates the four `reports/` artifacts (including the dashboard) under `build/`. To regenerate the input as well, install Poppler (`pdftotext` on PATH) and run:
 
 ```sh
 python acquire.py
